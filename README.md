@@ -4,6 +4,8 @@
 
 ```text
 skills/
+├── bin/check-skill  # 按 STANDARD.md 自动检查
+├── STANDARD.md      # 验收标准
 ├── <skill-name>/
 │   ├── SKILL.md
 │   └── ...        # 参考文档、脚本、模板
@@ -16,6 +18,14 @@ skills/
 
 ```sh
 ln -s "$PWD/<skill-name>" ~/.claude/skills/<skill-name>
+```
+
+## 验收
+
+所有 skill 按 [STANDARD.md](STANDARD.md) 验收，包括放在配套工具仓库里的 skill。能自动检查的项目用脚本检查：
+
+```sh
+bin/check-skill <仓库目录>
 ```
 
 ## 约定
