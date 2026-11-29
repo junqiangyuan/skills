@@ -37,3 +37,7 @@ Cursor / agent skills。仓级规范只此一份：[AGENTS.md](AGENTS.md)（Gode
 ## cordcloud-checkin
 
 在用户自己的电脑上，用已安装的 ego lite 做 CordCloud 每日签到，并按页面数字写短流量早报。登录态留在本机。说明见 [`skills/cordcloud-checkin/SKILL.md`](skills/cordcloud-checkin/SKILL.md)。
+
+## modelbest-checkin
+
+在用户自己的电脑上，用已安装的 ego lite 打开 ModelBest 额度中心做每日签到，并按页面原样数字写短积分报告。登录态留在本机。说明见 [`skills/modelbest-checkin/SKILL.md`](skills/modelbest-checkin/SKILL.md)。
