@@ -33,3 +33,7 @@ Cursor / agent skills。仓级规范只此一份：[AGENTS.md](AGENTS.md)（Gode
 ## epistemic-rigor-engine
 
 高风险决策、根因诊断、事实核查和结构化规划时，用 12 个思维补丁强制一手来源、可证伪和篇幅控制。说明见 [`skills/epistemic-rigor-engine/SKILL.md`](skills/epistemic-rigor-engine/SKILL.md)。
+
+## cordcloud-checkin
+
+在用户自己的电脑上，用已安装的 ego lite 做 CordCloud 每日签到，并按页面数字写短流量早报。登录态留在本机。说明见 [`skills/cordcloud-checkin/SKILL.md`](skills/cordcloud-checkin/SKILL.md)。
