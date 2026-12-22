@@ -26,6 +26,15 @@ Codex 从 `~/.agents/skills/` 读取，需要时再链接一份：
 ln -s "$PWD/<skill-name>" ~/.agents/skills/<skill-name>
 ```
 
+## dispatch
+
+把任务派给本机的 Codex、WorkBuddy 等助手。
+
+- 依赖：Python 3.9+；派给 Codex 等要先把 [agent-cast](https://github.com/KKKKhazix/khazix-skills) 装到 `~/.agents/skills/agent-cast`；派给 WorkBuddy 要 macOS、桌面端和 Xcode 命令行工具。
+- 首次使用：`python3 dispatch/dispatch.py wb setup`，再到「系统设置 → 隐私与安全性 → 辅助功能」打开 DispatchSend。改了 `dispatch/sender/` 后要重做一次。
+- 用法：见 `dispatch/SKILL.md`。
+- 测试：`python3 -I test/test_dispatch.py`
+
 ## 验收
 
 所有 skill 按 [STANDARD.md](STANDARD.md) 验收，包括放在配套工具仓库里的 skill。能自动检查的项目用脚本检查：
