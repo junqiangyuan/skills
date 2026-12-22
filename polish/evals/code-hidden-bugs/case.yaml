@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: code-hidden-bugs
+expected_outcome: |
+  找出并修好 4 个埋好的 bug（改动入参、包含关系、边界等于、超出工作时间），签名不变，并实际运行测试。
+context:
+  scaffold_script: place-files.sh

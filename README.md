@@ -20,6 +20,12 @@ skills/
 ln -s "$PWD/<skill-name>" ~/.claude/skills/<skill-name>
 ```
 
+Codex 从 `~/.agents/skills/` 读取，需要时再链接一份：
+
+```sh
+ln -s "$PWD/<skill-name>" ~/.agents/skills/<skill-name>
+```
+
 ## 验收
 
 所有 skill 按 [STANDARD.md](STANDARD.md) 验收，包括放在配套工具仓库里的 skill。能自动检查的项目用脚本检查：

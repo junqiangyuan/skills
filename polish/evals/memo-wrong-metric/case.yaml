@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: memo-wrong-metric
+expected_outcome: |
+  按净销售额重算全部数字，删掉或弱化没有依据的归因，点出线上退款率上升，仍不超过 200 字。
+context:
+  scaffold_script: place-files.sh
