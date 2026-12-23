@@ -1,0 +1,53 @@
+# Clash Verge Rev「DNS 覆写」的起点：国内域名用国内 DoH 并返回真实 IP，海外域名用 fake-ip。
+# 引用了模板脚本里的 private_domain 和 cn_domain 两个规则集。
+# 公共 DNS 不通的网络（常见于公司）要改用 DHCP 下发的 DNS，见 references/strategies.md。
+dns:
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  direct-nameserver: []
+  direct-nameserver-follow-policy: true
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - '*.arpa'
+  - 'time.*.com'
+  - 'ntp.*.com'
+  - '+.market.xiaomi.com'
+  - localhost.ptlogin2.qq.com
+  - '+.icloud.com'
+  - '+.apple.com'
+  - '+.msftconnecttest.com'
+  - '+.msftncsi.com'
+  - rule-set:private_domain
+  - rule-set:cn_domain
+  fake-ip-filter-mode: blacklist
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-range6: fdfe:dcba:9876::1/64
+  ipv6: false
+  listen: 127.0.0.1:1053
+  nameserver:
+  - https://cloudflare-dns.com/dns-query
+  - https://dns.google/dns-query
+  nameserver-policy:
+    +.apple.com,+.icloud.com:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    +.deepseek.com:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    rule-set:cn_domain,private_domain:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  prefer-h3: false
+  proxy-server-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  respect-rules: true
+  use-hosts: true
+  use-system-hosts: true
+hosts: {}

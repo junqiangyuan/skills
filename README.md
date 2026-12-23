@@ -35,6 +35,15 @@ ln -s "$PWD/<skill-name>" ~/.agents/skills/<skill-name>
 - 用法：见 `dispatch/SKILL.md`。
 - 测试：`python3 -I test/test_dispatch.py`
 
+## clash-network
+
+在用 Clash / Mihomo 客户端的 macOS 或 Windows 上排查网络问题，初始化分流策略。
+
+- 依赖：Clash Verge Rev 或其他 Mihomo 客户端；`scripts/dns-probe.py` 要 macOS 和 Python 3.9+。
+- 用法：直接描述网络问题，或说「帮我初始化 Clash 分流」。流程见 `clash-network/SKILL.md`。
+- 产物：按用户情况填好的扩展脚本和 DNS 覆写，写到用户自己的配置目录。
+- 测试：`python3 -I test/test_clash_network.py`，要 Node.js；找得到 Mihomo 内核时会一并校验配置。
+
 ## 验收
 
 所有 skill 按 [STANDARD.md](STANDARD.md) 验收，包括放在配套工具仓库里的 skill。能自动检查的项目用脚本检查：
