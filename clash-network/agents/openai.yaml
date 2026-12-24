@@ -1,0 +1,5 @@
+interface:
+  display_name: "Clash 网络"
+  short_description: "排查 Clash / Mihomo 网络问题，初始化分流策略"
+policy:
+  allow_implicit_invocation: false

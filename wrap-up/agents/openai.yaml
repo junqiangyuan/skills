@@ -1,0 +1,5 @@
+interface:
+  display_name: "收尾"
+  short_description: "收尾这段会话，让新会话打开就能接着做"
+policy:
+  allow_implicit_invocation: false

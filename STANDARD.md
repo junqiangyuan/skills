@@ -30,6 +30,10 @@
 
 13. git 历史里也没有个人信息。历史里有的，公开前压成一个干净的初始提交。〔人工〕
 
+## 六、触发
+
+14. 只能手动触发：`SKILL.md` 声明 `disable-model-invocation: true`；Codex 不认这个声明，另在 `agents/openai.yaml` 写 `allow_implicit_invocation: false`。〔自动〕
+
 ## 检查
 
 ```sh

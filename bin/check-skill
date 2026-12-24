@@ -15,7 +15,7 @@ skip() { echo "SKIP  $1"; }
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "不是 git 仓库：$REPO"; exit 2; }
 FILES="$(git ls-files -co --exclude-standard)"
 
-# 1、2：位置、名字、软链接
+# 1、2、14：位置、名字、软链接、手动触发
 SKILLS="$(ls -d skills/*/SKILL.md 2>/dev/null; ls -d */SKILL.md 2>/dev/null)"
 if [ -z "$SKILLS" ]; then
   fail "1 找不到 skills/<name>/SKILL.md 或 <name>/SKILL.md"
@@ -31,6 +31,10 @@ for f in $SKILLS; do
   else
     fail "1 $link 不是指向 $REPO/$dir 的软链接"
   fi
+  awk '/^---$/{n++; next} n==1' "$f" | grep -q '^disable-model-invocation: true$' \
+    && grep -q '^  allow_implicit_invocation: false$' "$dir/agents/openai.yaml" 2>/dev/null \
+    && pass "14 $base 在 Claude Code 和 Codex 里都只能手动触发" \
+    || fail "14 $base 缺 disable-model-invocation: true，或 agents/openai.yaml 缺 allow_implicit_invocation: false"
 done
 
 # 3：个人信息
