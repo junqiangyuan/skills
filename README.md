@@ -51,6 +51,13 @@ ln -s "$PWD/<skill-name>" ~/.agents/skills/<skill-name>
 - 依赖：`lark-cli`，并已用用户身份登录，有 `im:message.send_as_user` 权限。
 - 用法：输入 `/share-doc`，后面写「改完给我看，没问题就发给某某」。流程见 `share-doc/SKILL.md`。
 
+## taste-doctor
+
+按用户的 taste 检查一个项目还值不值得留，清理过时内容。
+
+- 依赖：`~/.agents/taste` 指向存放标准的目录，里面有 `desk/TASTE.md` 和 `decisions.md`。
+- 用法：在项目目录输入 `/taste-doctor`，或 `/taste-doctor <项目路径>`。
+
 ## 验收
 
 所有 skill 按 [STANDARD.md](STANDARD.md) 验收，包括放在配套工具仓库里的 skill。能自动检查的项目用脚本检查：

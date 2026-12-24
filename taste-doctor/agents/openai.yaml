@@ -1,0 +1,5 @@
+interface:
+  display_name: "Taste doctor"
+  short_description: "检查项目还值不值得占用注意力，清理过时内容"
+policy:
+  allow_implicit_invocation: false
