@@ -1,0 +1,5 @@
+interface:
+  display_name: "先看后发"
+  short_description: "文档先给用户看，同意后用 Lark / 飞书发给同事"
+policy:
+  allow_implicit_invocation: false

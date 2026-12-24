@@ -44,6 +44,13 @@ ln -s "$PWD/<skill-name>" ~/.agents/skills/<skill-name>
 - 产物：按用户情况填好的扩展脚本和 DNS 覆写，写到用户自己的配置目录。
 - 测试：`python3 -I test/test_clash_network.py`，要 Node.js；找得到 Mihomo 内核时会一并校验配置。
 
+## share-doc
+
+文档改完后先给用户看，用户同意后用 Lark / 飞书发给同事。
+
+- 依赖：`lark-cli`，并已用用户身份登录，有 `im:message.send_as_user` 权限。
+- 用法：输入 `/share-doc`，后面写「改完给我看，没问题就发给某某」。流程见 `share-doc/SKILL.md`。
+
 ## 验收
 
 所有 skill 按 [STANDARD.md](STANDARD.md) 验收，包括放在配套工具仓库里的 skill。能自动检查的项目用脚本检查：
