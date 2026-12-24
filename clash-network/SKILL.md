@@ -1,6 +1,7 @@
 ---
 name: clash-network
 description: 用 Clash / Mihomo 客户端的电脑上，排查网络问题（网页打不开、DNS 解析失败、应用超时或变慢、内网不通），以及初始化或调整分流策略（国内直连、AI 平台、Steam 等）。macOS 和 Windows 都适用。不用于没装 Clash 的设备，也不用于购买或推荐机场。
+disable-model-invocation: true
 ---
 
 # clash-network
