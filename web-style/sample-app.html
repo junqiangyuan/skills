@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三栏示例</title>
+<link rel="icon" href="data:,">
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <div class="side">
+    <nav aria-label="视图"><button class="row" aria-current="page"><span class="t">今天</span><small class="alert">1</small></button><button class="row"><span class="t">全部</span></button></nav>
+  </div>
+  <main class="content panel" id="main">
+    <div class="bar"><span class="soft">搜索</span></div>
+    <div class="scroll"><div class="col">
+      <h1>有 1 件事要处理</h1>
+      <section class="sec"><h3 style="margin:20px 0 4px">要处理</h3>
+      <div class="bleed"><button class="row"><span class="t">网络巡检没达到标准</span><small class="alert">看怎么办</small></button><button class="row"><span class="t">网络周报</span><time>周一 09:00</time></button></div></section>
+    </div></div>
+  </main>
+  <aside class="detail panel" id="detail" aria-labelledby="dt" hidden>
+    <div class="bar"><span style="flex:1"></span><button class="quiet" id="close">关闭</button></div>
+    <div class="scroll"><h2 id="dt" tabindex="-1" style="outline:0"></h2><p>说明发生了什么，再给下一步。</p><button class="btn main" style="margin-top:20px">看日志</button></div>
+  </aside>
+</div>
+<script>
+const $=id=>document.getElementById(id),rows=[...document.querySelectorAll('.content .row')];let from;
+function show(row){from=row;$('dt').textContent=row.querySelector('.t').textContent;rows.forEach(r=>r.classList.toggle('on',r==row));$('detail').hidden=false;$('app').classList.add('open');$('main').inert=innerWidth<=760;$('dt').focus()}
+function close(){if($('detail').hidden)return;$('detail').hidden=true;$('app').classList.remove('open');$('main').inert=false;rows.forEach(r=>r.classList.remove('on'));from.focus()}
+rows.forEach(r=>r.onclick=()=>show(r));$('close').onclick=close;
+addEventListener('keydown',e=>{if(e.key=='Escape')close()});
+</script>
+</body>
+</html>

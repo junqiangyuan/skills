@@ -58,6 +58,14 @@ ln -s "$PWD/<skill-name>" ~/.agents/skills/<skill-name>
 - 依赖：`~/.agents/taste` 指向存放标准的目录，里面有 `desk/TASTE.md` 和 `decisions.md`。
 - 用法：在项目目录输入 `/taste-doctor`，或 `/taste-doctor <项目路径>`。
 
+## web-style
+
+统一的黑白网页风格：亮色是暖灰底托白面板，暗色参考 Linear。
+
+- 依赖：Chrome 123 或 Safari 17.5 以上（用到 CSS `light-dark()`）。
+- 用法：输入 `/web-style`，后面写要做或要改的网页。规则见 `web-style/SKILL.md`，样子见 `web-style/sample.html` 和 `web-style/sample-app.html`。
+- 产物：内联了 `web-style/style.css` 的网页。
+
 ## 验收
 
 所有 skill 按 [STANDARD.md](STANDARD.md) 验收，包括放在配套工具仓库里的 skill。能自动检查的项目用脚本检查：

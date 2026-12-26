@@ -1,0 +1,5 @@
+interface:
+  display_name: "网页风格"
+  short_description: "按统一的黑白风格做新网页，或改现有网页"
+policy:
+  allow_implicit_invocation: false

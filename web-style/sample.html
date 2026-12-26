@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网页风格样张</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+body{display:grid;grid-template-columns:1fr 1fr;background:none}
+.half{background:var(--bg);color:var(--ink);padding:8px;min-width:0}
+.panel{padding:28px 32px}
+.panel>h3{margin:28px 0 8px}
+.line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toast{position:static;transform:none}
+.swatch{flex:1;height:36px;border:1px solid var(--line);border-radius:var(--r)}
+.bleed{margin:0 -12px}
+@media(max-width:760px){body{grid-template-columns:1fr}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<template id="t"><div class="panel">
+  <h1>有 2 件事要处理</h1>
+  <section class="sec"><h3 style="margin:28px 0 8px">列表行</h3>
+  <div class="bleed">
+    <button class="row"><span class="t">网络巡检没达到标准</span><small class="alert">看怎么办</small></button>
+    <button class="row on"><span class="t">选中的一行</span><time>14:00</time></button>
+    <label class="row hover"><input type="checkbox" checked><span class="t soft">寄回退货快递</span><time>昨天</time></label>
+  </div></section>
+  <h3>按钮和输入</h3>
+  <div class="line"><button class="btn main">看日志</button><button class="btn">复制路径</button><button class="btn" disabled>不可用</button><button class="quiet">明天再提醒</button></div>
+  <div class="line" style="margin-top:8px"><input class="field" placeholder="搜索" aria-label="搜索"><div class="seg"><button aria-pressed="true">自动</button><button aria-pressed="false">亮</button><button aria-pressed="false">暗</button></div></div>
+  <h3>浮层</h3>
+  <div class="line"><div class="menu"><button class="row on">置顶</button><button class="row">隐藏</button></div><div class="toast">已隐藏<button>撤销</button></div></div>
+  <h3>表格和代码</h3>
+  <table><tr><th>任务</th><th>下次</th></tr><tr><td>网络周报</td><td class="num">周一 09:00</td></tr></table>
+  <pre style="margin-top:12px">python3 check.py</pre>
+  <h3>长文</h3>
+  <div class="prose"><p>正文 16px，行高 1.8。链接<a href="#">用下划线区分</a>，不用彩色。</p></div>
+  <h3>颜色：底层、面板、浮层、选中、控件边、次要、正文、需要你</h3>
+  <div class="line"><i class="swatch" style="background:var(--bg)"></i><i class="swatch" style="background:var(--panel)"></i><i class="swatch" style="background:var(--raise)"></i><i class="swatch" style="background:var(--fill-2)"></i><i class="swatch" style="background:var(--edge)"></i><i class="swatch" style="background:var(--soft)"></i><i class="swatch" style="background:var(--ink)"></i><i class="swatch" style="background:var(--alert)"></i></div>
+</div></template>
+<script>
+for(const theme of ['light','dark']){const d=document.createElement('div');d.className='half';d.dataset.theme=theme;d.append(document.getElementById('t').content.cloneNode(true));document.body.append(d)}
+</script>
+</body>
+</html>
