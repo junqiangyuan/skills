@@ -1,0 +1,5 @@
+interface:
+  display_name: "代理排查"
+  short_description: "核对失败请求的实际路径，定位代理、DNS 或分流问题并复测"
+policy:
+  allow_implicit_invocation: false

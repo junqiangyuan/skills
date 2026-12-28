@@ -1,17 +1,10 @@
 #!/usr/bin/env python3
-"""绕过 Clash TUN，向各个 DNS 服务器查询同一个域名并对比。只读，仅支持 macOS。
+"""对比 macOS 系统解析和绑定非 utun 网卡的 DNS 查询。
 
-用法：python3 -I dns-probe.py <域名> [DNS 服务器 ...]
-不给服务器时，查询 DHCP 下发的 DNS 和几个公共 DNS。
-
-原理：socket 绑定物理网卡（默认路由所在的非 utun 网卡），不走 TUN，
-所以 any:53 劫持抓不到，看到的是各 DNS 的真实应答。
-每个查询会多等 1 秒接收后续包，用来发现抢答的伪造应答。aa 表示应答带权威标志。
-
-最后两行不绑网卡，看的是本机程序实际拿到的结果：
-  system  系统解析（经过 Clash），fake-ip 域名会得到 198.18.x.x
-  doh     Cloudflare DoH，等于开着「安全 DNS」的浏览器看到的
+默认查询 DHCP 下发的服务器，指定服务器则替换默认列表。
+绑网卡不保证绕过透明代理。aa 表示应答带权威标志。
 """
+import argparse
 import json
 import random
 import re
@@ -157,33 +150,40 @@ def ips(answers):
 def hint(system, doh):
     s, d = ips(system), ips(doh)
     if d is not None and not d:
-        return "DoH 没有 A 记录：多半是域名自己缺记录，本地修不了"
+        return "这次 DoH 查询未取得 A 记录，不能据此判定域名缺记录"
     if not s or not d or any(ip.startswith(FAKE_IP) for ip in s):
         return None
     if not s & d:
-        return ("系统解析和 DoH 的 IP 完全不同：浏览器开着「安全 DNS」时会绕过 Clash，"
+        return ("系统解析和 DoH 的 IP 完全不同：核对浏览器实际使用的「安全 DNS」，"
                 "CDN 按地区返回不同 IP 也会这样，要结合现象判断")
     return None
 
 
-def main():
-    if len(sys.argv) < 2:
-        sys.exit(__doc__)
-    name = sys.argv[1]
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("name", metavar="域名")
+    parser.add_argument("servers", nargs="*", metavar="DNS服务器")
+    parser.add_argument("--public", action="store_true", help="追加公共 DNS 和 Cloudflare DoH，仅用于公开域名")
+    args = parser.parse_args(argv)
+    name = args.name
     if sys.platform != "darwin":
         sys.exit("只支持 macOS，其他系统请用系统自带的 DNS 查询命令")
     iface = parse_iface(run("/usr/sbin/netstat", "-rn", "-f", "inet"))
     if not iface:
         sys.exit("没找到默认路由所在的物理网卡")
     dhcp = parse_dhcp_dns(run("/usr/sbin/ipconfig", "getpacket", iface))
-    servers = sys.argv[2:] or list(dict.fromkeys(dhcp + PUBLIC_SERVERS))
+    servers = list(dict.fromkeys((args.servers or dhcp) + (PUBLIC_SERVERS if args.public else [])))
     print(f"网卡 {iface}，DHCP 下发的 DNS：{', '.join(dhcp) or '没有'}")
     with ThreadPoolExecutor(len(servers) + 2) as pool:
-        system, doh = pool.submit(system_lookup, name), pool.submit(doh_lookup, name)
+        system = pool.submit(system_lookup, name)
+        doh = pool.submit(doh_lookup, name) if args.public else None
         for srv, res in zip(servers, pool.map(lambda s: query(s, name, iface), servers)):
             print(f"{srv:16} {name:30} {res}")
-        system, doh = system.result(), doh.result()
+        system = system.result()
     print(f"{'system':16} {name:30} {system}")
+    if doh is None:
+        return
+    doh = doh.result()
     print(f"{'doh':16} {name:30} {doh}")
     msg = hint(system, doh)
     if msg:

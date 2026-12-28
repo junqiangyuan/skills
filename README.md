@@ -35,14 +35,15 @@ ln -s "$PWD/<skill-name>" ~/.agents/skills/<skill-name>
 - 用法：见 `dispatch/SKILL.md`。
 - 测试：`python3 -I test/test_dispatch.py`
 
-## clash-network
+## proxy-debug
 
-在用 Clash / Mihomo 客户端的 macOS 或 Windows 上排查网络问题，初始化分流策略。
+排查代理相关的访问故障，不限定客户端或操作系统。
 
-- 依赖：Clash Verge Rev 或其他 Mihomo 客户端；`scripts/dns-probe.py` 要 macOS 和 Python 3.9+。
-- 用法：输入 `/clash-network`，后面描述网络问题，或写「帮我初始化 Clash 分流」。流程见 `clash-network/SKILL.md`。
-- 产物：按用户情况填好的扩展脚本和 DNS 覆写，写到用户自己的配置目录。
-- 测试：`python3 -I test/test_clash_network.py`，要 Node.js；找得到 Mihomo 内核时会一并校验配置。
+- 用法：`/proxy-debug 浏览器能打开，终端访问同一地址却超时`。
+- 依赖：按现场使用系统工具。可选的 `proxy-debug/scripts/dns-probe.py` 需要 macOS 和 Python 3.9+。输出系统解析（`system`）和各 DNS 服务器的应答，`--public` 追加公共 DNS 和 Cloudflare DoH（`doh`）。
+- 产物：在对话中说明断点、证据、改动和复测结果，不生成分流模板。
+- 旧版分流模板独立保留在 [Mihomo 示例](examples/mihomo/references/strategies.md)。
+- 离线测试：`python3 -I test/test_proxy_debug.py`。示例测试需要 Node.js，找到 Mihomo 时也会校验配置。
 
 ## share-doc
 
