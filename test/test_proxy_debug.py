@@ -1,4 +1,4 @@
-"""clash-network 的测试：用假节点跑模板，核对分组和规则；装了 Mihomo 内核时再用 -t 校验。不连网。
+"""代理 DNS 探针和 Mihomo 示例的测试：用假节点跑模板，核对分组和规则；装了 Mihomo 内核时再用 -t 校验。不连网。
 
 内核默认找 PATH 里的 mihomo 和 macOS 上 Clash Verge Rev 自带的，也可以用 MIHOMO_BIN 指定。
 """
@@ -12,20 +12,23 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SKILL = Path(__file__).resolve().parent.parent / "skills" / "clash-network"
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parent.parent
+ASSETS = ROOT / "examples" / "mihomo" / "assets"
 VERGE = "/Applications/Clash Verge.app/Contents/MacOS/verge-mihomo"
 MIHOMO = os.environ.get("MIHOMO_BIN") or shutil.which("mihomo") or (VERGE if os.path.exists(VERGE) else None)
 NAMES = ["剩余流量：10GB", "香港 01", "深港专线转台湾 01", "台湾转香港 02", "Japan 01", "美国 01"]
 BUILTIN = {"DIRECT", "REJECT"}
 
 sys.dont_write_bytecode = True  # 缓存文件会带上本机路径
-spec = importlib.util.spec_from_file_location("dns_probe", SKILL / "scripts" / "dns-probe.py")
+spec = importlib.util.spec_from_file_location("dns_probe", ROOT / "skills" / "proxy-debug" / "scripts" / "dns-probe.py")
 dp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(dp)
 
 
 def render(template, edits=(), names=NAMES):
-    src = (SKILL / "assets" / template).read_text()
+    src = (ASSETS / template).read_text()
     for old, new in edits:
         assert src.count(old) == 1, old
         src = src.replace(old, new)
@@ -57,7 +60,7 @@ class Templates(unittest.TestCase):
         if MIHOMO:
             with tempfile.TemporaryDirectory() as d:
                 # JSON 是合法的 YAML，拼在 DNS 覆写后面一起校验
-                body = (SKILL / "assets" / "dns_config.yaml").read_text()
+                body = (ASSETS / "dns_config.yaml").read_text()
                 body += "\n".join(f"{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in cfg.items())
                 Path(d, "config.yaml").write_text(body)
                 r = subprocess.run([MIHOMO, "-t", "-d", d], capture_output=True, text=True, timeout=60)
@@ -108,6 +111,17 @@ class DnsProbe(unittest.TestCase):
     def test_dhcp_dns(self):
         self.assertEqual(dp.parse_dhcp_dns("domain_name_server (ip_mult): {10.0.0.1, 10.0.0.2}"), ["10.0.0.1", "10.0.0.2"])
         self.assertEqual(dp.parse_dhcp_dns(""), [])
+
+    def test_public_queries_require_opt_in(self):
+        for args, expected in [([], ["10.0.0.1"]), (["10.0.0.2"], ["10.0.0.2"]),
+                               (["--public"], ["10.0.0.1", *dp.PUBLIC_SERVERS])]:
+            with self.subTest(args=args), patch.object(sys, "platform", "darwin"), \
+                    patch.object(dp, "run", side_effect=["default gw flags en0", "domain_name_server (ip_mult): {10.0.0.1}"]), \
+                    patch.object(dp, "query") as query, patch.object(dp, "system_lookup", return_value=[]), \
+                    patch.object(dp, "doh_lookup", return_value=[]) as doh, patch("builtins.print"):
+                dp.main(["example.org", *args])
+                self.assertCountEqual([c.args[0] for c in query.call_args_list], expected)
+                self.assertEqual(doh.call_count, int("--public" in args))
 
     def test_hint(self):
         self.assertIn("安全 DNS", dp.hint(["192.0.2.1"], ["198.51.100.1"]))
