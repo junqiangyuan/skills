@@ -5,7 +5,9 @@ argument-hint: "[评审重点，可选]"
 disable-model-invocation: true
 ---
 
-# 打磨
+# polish
+
+## 打磨初稿
 
 把刚完成的结果当作初稿。用户指定的重点：$ARGUMENTS（为空则自行判断）
 

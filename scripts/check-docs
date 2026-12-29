@@ -9,7 +9,8 @@ scripts/verify-skills is not here yet — see PR #10):
   {placeholder} targets are skipped.
 - skills/<name>/SKILL.md has frontmatter name (matches the directory) and
   a non-empty description of at most 1024 characters.
-- Required sections: each Markdown file has one H1; a skill H1 matches
+- 评测用例的提示词、输入文件和评分标准可以省略 H1，仍检查链接。
+- Required sections: each other Markdown file has one H1; a skill H1 matches
   its name; design-interview keeps its spine H2s; *-FORMAT.md has 模板 and 规则.
 """
 
@@ -364,11 +365,21 @@ def check_links(root: Path, path: Path, lines: list[str], failures: list[str]) -
                     )
 
 
+def is_eval_data(root: Path, path: Path) -> bool:
+    parts = path.relative_to(root).parts
+    if len(parts) < 5 or parts[0] != "skills" or parts[2] != "evals":
+        return False
+    case = root.joinpath(*parts[:4])
+    return (case / "case.yaml").is_file() and (
+        parts[4:] == ("prompt.md",) or parts[4] in {"files", "graders"}
+    )
+
+
 def check_sections(root: Path, path: Path, lines: list[str], failures: list[str]) -> None:
     display = rel(root, path)
     found = headings(lines)
     h1 = [text for level, text in found if level == 1]
-    if len(h1) != 1:
+    if len(h1) > 1 or (not h1 and not is_eval_data(root, path)):
         failures.append(
             f"FAIL {display}: expected one H1, found {len(h1)}"
         )
