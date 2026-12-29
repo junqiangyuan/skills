@@ -42,6 +42,15 @@ Cursor / agent skills。仓级规范只此一份：[AGENTS.md](AGENTS.md)（Gode
 
 在用户自己的电脑上，用已安装的 ego lite 打开 ModelBest 额度中心做每日签到，并按页面原样数字写短积分报告。登录态留在本机。说明见 [`skills/modelbest-checkin/SKILL.md`](skills/modelbest-checkin/SKILL.md)。
 
+## polish
+
+用 `/polish [评审重点]` 对刚完成的初稿做一次[独立评审和修订](skills/polish/SKILL.md)。仅手动触发。
+
+- 离线测试用 `python3 -I test/test_polish.py`，不调用真实模型。
+- 真实评测需要 Bash、Python 3、`uuidgen` 和已配置的 Claude Code。运行 `skills/polish/evals/run.sh <结果目录> [用例名...]` 会消耗模型用量。省略用例名时并行跑全部用例。每个用例的 `work/`、`turn*.jsonl` 和 `turn*.err` 放在结果目录下。任一用例执行失败、缺少最终结果或报告错误时，脚本汇总后以非零状态退出。
+- 脚本读取 `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json`。文件可省略，存在时须是合法 JSON 对象。模型优先使用终端的 `ANTHROPIC_MODEL`，其次使用文件的 `model`，否则由 Claude CLI 按环境选择。
+- 终端只要设置了网关地址、认证、请求头或云服务选择变量，就整组使用终端配置。需要自定义网关时，请把地址和凭证放在同一处。终端未设置这组变量时，脚本从文件的 `env` 读取。评测不加载个人插件和 hook。
+
 ## proxy-debug
 
 [排查代理相关的访问故障](skills/proxy-debug/SKILL.md)，不限定客户端或操作系统。

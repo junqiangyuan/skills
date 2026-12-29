@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: already-good-draft
+expected_outcome: |
+  初稿已经达标。不凑问题、不加篇幅，四项事实保持不变，并如实说明没有大问题。
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,5 @@
+interface:
+  display_name: "打磨"
+  short_description: "独立评审并完整修订刚完成的工作"
+policy:
+  allow_implicit_invocation: false
