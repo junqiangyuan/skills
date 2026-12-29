@@ -8,6 +8,7 @@ from pathlib import Path
 
 evals = Path(__file__).resolve().parent
 out = Path(sys.argv[1]).resolve()
+failed = False
 for name in sys.argv[2:]:
     log = out / name / "turn2.jsonl"
     agents = sub_edits = 0
@@ -30,6 +31,7 @@ for name in sys.argv[2:]:
                 agents += part["name"] == "Agent"
     print(f"\n===== {name}")
     if result is None or result.get("is_error"):
+        failed = True
         print(f"运行失败，查看 {out / name} 下的 turn*.err 和 turn*.jsonl")
         continue
     print(f"subagent {agents} 次，subagent 改文件 {sub_edits} 次，${result.get('total_cost_usd', 0):.2f}")
@@ -38,3 +40,5 @@ for name in sys.argv[2:]:
         cwd=evals / name, capture_output=True, text=True)
     print("--- 文件差异\n" + (diff.stdout or diff.stderr or "无改动"))
     print("--- 最终汇报\n" + result.get("result", ""))
+
+sys.exit(1 if failed else 0)
