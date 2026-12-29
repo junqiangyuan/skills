@@ -1,0 +1,6 @@
+# 数据库备份，通常跑 25 分钟，中途不能打断
+0 2 * * * /opt/jobs/backup.sh
+# 日报
+30 8 * * * /opt/jobs/daily_report.sh
+# 每小时同步
+15 * * * * /opt/jobs/sync.sh
